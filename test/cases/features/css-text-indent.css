@@ -9,9 +9,26 @@ See: https://caniuse.com/css-text-indent
 
 /*
 expect:
-css-text-indent: 1
+css-text-indent: 7
 */
 
 .test {
-  text-indent: 1em;
+  text-indent: 2em hanging;
+  text-indent: 2em each-line;
+  text-indent: 2em hanging each-line;
+  text-indent: hanging 2em;
+  text-indent: 2em HANGING;
+  text-indent: calc(1em + 2px)hanging;
+  text-indent: var(--x, 2em hanging);
+
+  /* should not trigger */
+  text-indent: 0;
+  text-indent: 2em;
+  text-indent: 5%;
+  text-indent: -9999px;
+  text-indent: calc(1em + 2px);
+  text-indent: inherit;
+  text-indent: var(--hanging-x);
+  text-indent: var(--x-hanging);
+  text-indent: $hanging;
 }
